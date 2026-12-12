@@ -95,7 +95,7 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-6px] shadow-primary/50 transition-transform hover:-translate-y-0.5"
               >
                 <Download className="size-4" aria-hidden="true" />
-                Download CV
+                Request CV
               </a>
             </Magnetic>
             <Magnetic strength={6}>
