@@ -43,7 +43,7 @@ export function Projects() {
         />
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((item, i) => {
-            const featured = i === projects.length - 1;
+            const featured = i === 0 || i === projects.length - 1;
             return (
               <Reveal
                 key={item.slug}

@@ -12,11 +12,17 @@ import { SiteFooter } from '@/components/site-footer'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-    } else {
+    const frame = window.requestAnimationFrame(() => {
+      if (hash) {
+        const target = document.getElementById(hash.slice(1))
+        if (target) {
+          target.scrollIntoView()
+          return
+        }
+      }
       window.scrollTo(0, 0)
-    }
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [pathname, hash])
   return null
 }

@@ -48,9 +48,10 @@ const skillVisuals = [
   },
 ];
 
-function SkillChip({ children, dot, accent = '' }) {
+function SkillChip({ children, dot, accent = '', ...rest }) {
   return (
     <li
+      {...rest}
       className={`group/chip relative flex items-center gap-1.5 overflow-hidden rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:text-foreground hover:shadow-[0_8px_18px_-12px_rgba(15,23,42,0.55)] ${accent}`}
     >
       <span
@@ -63,6 +64,28 @@ function SkillChip({ children, dot, accent = '' }) {
         className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-foreground/10 to-transparent transition-transform duration-700 ease-out group-hover/chip:translate-x-[350%]"
       />
     </li>
+  );
+}
+
+function SkillStrip({ items, dot, accent, reverse, duration }) {
+  return (
+    <div className="marquee marquee-mask overflow-hidden">
+      <ul
+        className={`marquee-track flex w-max gap-1.5 py-1 ${reverse ? 'marquee-reverse' : ''}`}
+        style={{ '--duration': duration }}
+      >
+        {[...items, ...items].map((skill, i) => (
+          <SkillChip
+            key={`${skill}-${i}`}
+            dot={dot}
+            accent={accent}
+            aria-hidden={i >= items.length}
+          >
+            {skill}
+          </SkillChip>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -120,7 +143,6 @@ export function Experience() {
 }
 
 export function Skills() {
-  const totalSkills = skills.reduce((total, group) => total + group.items.length, 0);
   const totalTools = software.advanced.length + software.intermediate.length;
 
   return (
@@ -135,22 +157,12 @@ export function Skills() {
           description="A capability stack built from field engineering, design, commissioning, monitoring and research — not just software names."
         />
 
-        <Reveal className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            {totalSkills} capabilities
-          </span>
-          <span className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            {totalTools} engineering tools
-          </span>
-          <span className="rounded-full border border-success/25 bg-success/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-success">
-            field + simulation
-          </span>
-        </Reveal>
-
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, i) => {
             const visual = skillVisuals[i];
             const Icon = visual.icon;
+            const half = Math.ceil(group.items.length / 2);
+            const rows = [group.items.slice(0, half), group.items.slice(half)];
             return (
               <Reveal key={group.title} delay={(i % 3) * 70}>
                 <SpotlightCard className="group relative flex h-full flex-col overflow-hidden p-6">
@@ -162,13 +174,18 @@ export function Skills() {
                   </span>
                   <h3 className="mt-5 pr-10 text-lg font-semibold leading-snug">{group.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{visual.blurb}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {group.items.map((skill) => (
-                      <SkillChip key={skill} dot={visual.dot} accent={visual.chip}>
-                        {skill}
-                      </SkillChip>
+                  <div className="mt-5 flex flex-col gap-0.5">
+                    {rows.map((row, r) => (
+                      <SkillStrip
+                        key={r}
+                        items={row}
+                        dot={visual.dot}
+                        accent={visual.chip}
+                        reverse={r === 1}
+                        duration={`${16 + row.length * 4}s`}
+                      />
                     ))}
-                  </ul>
+                  </div>
                   <div aria-hidden="true" className="mt-auto pt-6">
                     <span
                       className={`block h-px w-10 bg-gradient-to-r ${visual.line} to-transparent transition-all duration-500 group-hover:w-full`}
@@ -201,27 +218,26 @@ export function Skills() {
               <div className="mt-4 flex flex-col gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-primary">Advanced</p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {software.advanced.map((tool) => (
-                      <SkillChip key={tool} dot="bg-primary" accent="hover:border-primary/40 hover:bg-primary/[0.06]">
-                        {tool}
-                      </SkillChip>
-                    ))}
-                  </ul>
+                  <div className="mt-2">
+                    <SkillStrip
+                      items={software.advanced}
+                      dot="bg-primary"
+                      accent="hover:border-primary/40 hover:bg-primary/[0.06]"
+                      duration="24s"
+                    />
+                  </div>
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Intermediate</p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {software.intermediate.map((tool) => (
-                      <SkillChip
-                        key={tool}
-                        dot="bg-muted-foreground/50"
-                        accent="hover:border-foreground/20 hover:bg-muted/60"
-                      >
-                        {tool}
-                      </SkillChip>
-                    ))}
-                  </ul>
+                  <div className="mt-2">
+                    <SkillStrip
+                      items={software.intermediate}
+                      dot="bg-muted-foreground/50"
+                      accent="hover:border-foreground/20 hover:bg-muted/60"
+                      reverse
+                      duration="20s"
+                    />
+                  </div>
                 </div>
               </div>
 

@@ -1,4 +1,4 @@
-import { Activity, BatteryCharging, GraduationCap, Layers, Sun, Zap } from 'lucide-react';
+import { Activity, BatteryCharging, FlaskConical, GraduationCap, Layers, MonitorCog, Settings2, Sun, Zap } from 'lucide-react';
 import Image from '@/components/ui/image';
 import { impact, profile, researchInterests } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/section-heading';
 import { SpotlightCard } from '@/components/spotlight-card';
 import { CountUp } from '@/components/count-up';
 
-const interestIcons = [Activity, Sun, BatteryCharging];
+const interestIcons = [FlaskConical, Sun, MonitorCog, Settings2, BatteryCharging, Activity];
 
 const glance = [
   {
@@ -131,13 +131,6 @@ export function About() {
                   <p className="mt-4 text-pretty text-xl leading-relaxed text-foreground md:text-2xl">
                     {profile.bio[0]}
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
-                    {['Kabul University', 'High-voltage infrastructure', 'First-author research'].map((tag) => (
-                      <span key={tag} className="rounded-md border border-border px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
             </Reveal>
@@ -170,16 +163,16 @@ export function About() {
           <Reveal>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">// research interests</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">Where the work converges</h3>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">// work focus</p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">Work Focuses</h3>
               </div>
               <p className="max-w-sm text-sm text-muted-foreground">
-                Three research threads that connect grid reliability, renewable integration, and storage control.
+                Six focus areas spanning grid reliability, renewable integration, monitoring, and storage control.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {researchInterests.map((interest, i) => {
               const Icon = interestIcons[i];
               return (
@@ -212,41 +205,67 @@ export function About() {
             </div>
           </Reveal>
 
-          <div className="grid gap-3 md:grid-cols-4">
-            {impact.map((item, i) => {
-              const featured = i < 2;
-              return (
-                <Reveal
-                  key={item.label}
-                  delay={(i % 4) * 50}
-                  className={featured ? 'md:col-span-2' : 'md:col-span-1'}
+          <Reveal>
+            <div className="grid gap-4 lg:grid-cols-4">
+              <SpotlightCard
+                tilt={false}
+                className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-success/12 via-card to-card lg:col-span-2 lg:row-span-2"
+              >
+                <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-50" />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-20 -top-24 size-72 rounded-full bg-success/15 blur-3xl"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-6 top-6 font-mono text-[10px] tracking-[0.2em] text-muted-foreground"
                 >
-                  <div
-                    className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/35 ${
-                      i === 0
-                        ? 'bg-gradient-to-br from-primary/12 via-card to-card'
-                        : i === 1
-                          ? 'bg-gradient-to-br from-success/12 via-card to-card'
-                          : 'bg-card'
-                    }`}
-                  >
-                    <span className="font-mono text-[10px] text-muted-foreground">
-                      {String(i + 1).padStart(2, '0')}
+                  01 / {String(impact.length).padStart(2, '0')}
+                </span>
+                <div className="relative flex h-full flex-col justify-between gap-10 p-7 md:p-9">
+                  <div className="flex items-center gap-2.5">
+                    <span className="relative flex size-2.5">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/60" />
+                      <span className="relative inline-flex size-2.5 rounded-full bg-success" />
                     </span>
-                    <p
-                      className={`mt-2 font-semibold tracking-tight ${
-                        featured ? 'text-4xl text-success md:text-5xl' : 'text-2xl text-success md:text-3xl'
-                      }`}
-                    >
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-success">
+                      Flagship outcome
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-6xl font-semibold tracking-tight text-success md:text-7xl xl:text-8xl">
+                      <CountUp value={impact[0].value} />
+                    </p>
+                    <p className="mt-4 text-base font-medium">{impact[0].label}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{impact[0].sub}</p>
+                    <span className="mt-7 block h-px w-16 bg-gradient-to-r from-success/70 to-transparent" />
+                  </div>
+                </div>
+              </SpotlightCard>
+
+              {impact.slice(1).map((item, i) => (
+                <div
+                  key={item.label}
+                  className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 transition-colors duration-300 hover:border-success/30 hover:bg-success/[0.04]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-2xl font-semibold tracking-tight text-success md:text-3xl">
                       <CountUp value={item.value} />
                     </p>
-                    <p className={`mt-2 font-medium ${featured ? 'text-base' : 'text-sm'}`}>{item.label}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.sub}</p>
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground/70">
+                      {String(i + 2).padStart(2, '0')}
+                    </span>
                   </div>
-                </Reveal>
-              );
-            })}
-          </div>
+                  <p className="mt-3 text-sm font-medium leading-snug">{item.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.sub}</p>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-px w-0 bg-success/50 transition-all duration-500 group-hover:w-full"
+                  />
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,11 +1,11 @@
 import Image from '@/components/ui/image';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { marquee, marquee2, profile, requestHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
 import { Magnetic } from '@/components/motion';
 
-const heroTags = ['Renewable Energy Integration', 'Grid Stability', 'Energy Storage'];
+const heroTags = ['Renewable Energy Integration', 'Grid Stability', 'Energy Storage', 'Power System Optimization'];
 
 function Marquee({ items, reverse, duration }) {
   return (
@@ -69,18 +69,18 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={220}>
-            <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-sm font-medium text-muted-foreground md:text-base">
-              {heroTags.map((tag, i) => (
-                <span key={tag} className="flex items-center gap-2.5">
-                  {i > 0 && (
-                    <span className="text-border" aria-hidden="true">
-                      |
-                    </span>
-                  )}
+            <ul className="grid max-w-xl grid-cols-2 gap-x-4 gap-y-2">
+              {heroTags.map((tag, index) => (
+                <li
+                  key={tag}
+                  className={`py-1 text-[13px] font-medium leading-relaxed text-slate-500 transition-colors hover:text-primary dark:text-slate-400 ${
+                    index % 2 === 1 ? 'border-l border-border/70 pl-3' : ''
+                  }`}
+                >
                   {tag}
-                </span>
+                </li>
               ))}
-            </p>
+            </ul>
           </Reveal>
 
           <Reveal delay={260}>
@@ -94,8 +94,11 @@ export function Hero() {
                 {...(profile.cvFile ? { download: true } : {})}
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-6px] shadow-primary/50 transition-transform hover:-translate-y-0.5"
               >
-                <Download className="size-4" aria-hidden="true" />
                 Request CV
+                <ArrowUpRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </Magnetic>
             <Magnetic strength={6}>
@@ -137,7 +140,7 @@ export function Hero() {
 
           <div className="float-soft float-soft-delayed absolute -right-4 bottom-24 z-20 rounded-xl border border-border bg-card/90 px-4 py-3 shadow-xl backdrop-blur md:-right-8">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Now</p>
-            <p className="text-sm font-semibold">Lead Power Engineer @ AWCC</p>
+            <p className="text-sm font-semibold">Power Engineer @ AWCC</p>
           </div>
         </Reveal>
       </div>

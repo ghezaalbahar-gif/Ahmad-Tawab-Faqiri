@@ -9,6 +9,10 @@ export function CaseCard({ item, priority, wide }) {
   const label = item.number ?? (item.kind === 'research' ? 'RESEARCH' : 'CASE STUDY');
   const tags = item.tags.slice(0, 4);
   const contain = (item.cardImageFit || item.imageFit) === 'contain';
+  const alignProjectDivider = [
+    'telecom-power-monitoring-system-integration',
+    'seseha-distributed-solar',
+  ].includes(item.slug);
 
   return (
     <SpotlightCard className="group h-full overflow-hidden">
@@ -65,16 +69,45 @@ export function CaseCard({ item, priority, wide }) {
             {item.title}
           </h3>
 
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+          <p
+            className={cn(
+              'line-clamp-3 text-sm leading-relaxed text-muted-foreground',
+              alignProjectDivider && 'min-h-[4.5rem]',
+            )}
+          >
+            {item.description}
+          </p>
+
+          {!alignProjectDivider && item.headline && (
+            <p className="text-2xl font-semibold tracking-tight text-success">{item.headline}</p>
+          )}
+          {!alignProjectDivider && item.location && (
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{item.location}</p>
+          )}
 
           <div aria-hidden="true" className="border-t border-border/80" />
 
+          {alignProjectDivider && item.headline && (
+            <p className="text-2xl font-semibold tracking-tight text-success">{item.headline}</p>
+          )}
+          {alignProjectDivider && item.location && (
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{item.location}</p>
+          )}
+
           {item.metrics.length > 0 && (
-            <dl className="flex flex-wrap gap-2 py-1">
+            <dl
+              className={cn(
+                'flex flex-wrap gap-2 py-1',
+                item.slug === 'seseha-distributed-solar' && 'flex-col items-start',
+              )}
+            >
               {item.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="flex items-baseline gap-1.5 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5"
+                  className={cn(
+                    'flex items-baseline gap-1.5 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5',
+                    item.slug === 'seseha-distributed-solar' && 'w-fit max-w-full',
+                  )}
                 >
                   <dd className="text-sm font-semibold text-success">
                     <CountUp value={metric.value} />
@@ -101,6 +134,10 @@ export function CaseCard({ item, priority, wide }) {
                 </li>
               )}
             </ul>
+          )}
+
+          {item.scope && (
+            <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">{item.scope}</p>
           )}
 
           <span className="mt-auto flex items-center justify-between gap-3 pt-2 text-sm font-medium text-primary">

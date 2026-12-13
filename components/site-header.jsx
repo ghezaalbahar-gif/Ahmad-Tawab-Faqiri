@@ -7,7 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 
 export function SiteHeader() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(null);
@@ -24,6 +24,9 @@ export function SiteHeader() {
       setActive(null);
       return;
     }
+    const currentHash = hash.replace('#', '');
+    if (currentHash) setActive(currentHash);
+
     const ids = nav.map((n) => n.href.replace('/#', ''));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -38,7 +41,7 @@ export function SiteHeader() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, hash]);
 
   const cvHref = profile.cvFile ?? requestHref('CV request — Ahmad Tawab Faqiri');
 
@@ -50,7 +53,7 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
-        <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link to="/#top" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <span className="relative size-10 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30 ring-offset-2 ring-offset-background transition-transform duration-300 group-hover:scale-105">
             <Image
               src={profile.photo}
