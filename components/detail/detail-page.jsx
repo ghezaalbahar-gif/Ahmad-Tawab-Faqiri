@@ -141,7 +141,12 @@ export function DetailPage({ item, next }) {
         )}
 
         <Reveal className="mt-20">
-          <Gallery images={item.gallery} altPrefix={item.title} fit={item.imageFit} />
+          <Gallery
+            images={item.gallery}
+            altPrefix={item.title}
+            fit={item.imageFit}
+            singleRow={item.gallerySingleRow}
+          />
         </Reveal>
 
         <Reveal className="mt-20">

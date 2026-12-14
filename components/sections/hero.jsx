@@ -1,6 +1,6 @@
 import Image from '@/components/ui/image';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { marquee, marquee2, profile, requestHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
 import { Magnetic } from '@/components/motion';
@@ -69,14 +69,13 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={220}>
-            <ul className="grid max-w-xl grid-cols-2 gap-x-4 gap-y-2">
-              {heroTags.map((tag, index) => (
+            <ul className="flex max-w-xl flex-wrap gap-1.5">
+              {heroTags.map((tag) => (
                 <li
                   key={tag}
-                  className={`py-1 text-[13px] font-medium leading-relaxed text-slate-500 transition-colors hover:text-primary dark:text-slate-400 ${
-                    index % 2 === 1 ? 'border-l border-border/70 pl-3' : ''
-                  }`}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground md:text-xs"
                 >
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
                   {tag}
                 </li>
               ))}
@@ -95,10 +94,6 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-6px] shadow-primary/50 transition-transform hover:-translate-y-0.5"
               >
                 Request CV
-                <ArrowUpRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
               </a>
             </Magnetic>
             <Magnetic strength={6}>

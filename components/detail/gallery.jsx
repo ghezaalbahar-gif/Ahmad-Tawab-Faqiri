@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import Image from '@/components/ui/image';
 
-export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & documentation', fit }) {
+export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & documentation', fit, singleRow = false }) {
   const [active, setActive] = useState(null);
   const contain = fit === 'contain';
 
@@ -28,7 +28,9 @@ export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & docum
 
   if (!images?.length) return null;
 
-  const rows = [images.filter((_, i) => i % 2 === 0), images.filter((_, i) => i % 2 === 1)];
+  const rows = singleRow
+    ? [images]
+    : [images.filter((_, i) => i % 2 === 0), images.filter((_, i) => i % 2 === 1)];
   const label = (index) => `${altPrefix} — figure ${String(index + 1).padStart(2, '0')}`;
 
   return (

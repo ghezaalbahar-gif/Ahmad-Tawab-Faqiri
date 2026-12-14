@@ -67,25 +67,15 @@ function SkillChip({ children, dot, accent = '', ...rest }) {
   );
 }
 
-function SkillStrip({ items, dot, accent, reverse, duration }) {
+function SkillStrip({ items, dot, accent }) {
   return (
-    <div className="marquee marquee-mask overflow-hidden">
-      <ul
-        className={`marquee-track flex w-max gap-1.5 py-1 ${reverse ? 'marquee-reverse' : ''}`}
-        style={{ '--duration': duration }}
-      >
-        {[...items, ...items].map((skill, i) => (
-          <SkillChip
-            key={`${skill}-${i}`}
-            dot={dot}
-            accent={accent}
-            aria-hidden={i >= items.length}
-          >
-            {skill}
-          </SkillChip>
-        ))}
-      </ul>
-    </div>
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((skill) => (
+        <SkillChip key={skill} dot={dot} accent={accent}>
+          {skill}
+        </SkillChip>
+      ))}
+    </ul>
   );
 }
 
@@ -174,16 +164,9 @@ export function Skills() {
                   </span>
                   <h3 className="mt-5 pr-10 text-lg font-semibold leading-snug">{group.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{visual.blurb}</p>
-                  <div className="mt-5 flex flex-col gap-0.5">
+                  <div className="mt-5 flex flex-col gap-1.5">
                     {rows.map((row, r) => (
-                      <SkillStrip
-                        key={r}
-                        items={row}
-                        dot={visual.dot}
-                        accent={visual.chip}
-                        reverse={r === 1}
-                        duration={`${16 + row.length * 4}s`}
-                      />
+                      <SkillStrip key={r} items={row} dot={visual.dot} accent={visual.chip} />
                     ))}
                   </div>
                   <div aria-hidden="true" className="mt-auto pt-6">
