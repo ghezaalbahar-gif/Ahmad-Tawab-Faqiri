@@ -48,11 +48,13 @@ const skillVisuals = [
   },
 ];
 
-function SkillChip({ children, dot, accent = '', ...rest }) {
+function SkillChip({ children, dot, accent = '', duplicate = false, ...rest }) {
   return (
     <li
       {...rest}
-      className={`group/chip relative flex items-center gap-1.5 overflow-hidden rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:text-foreground hover:shadow-[0_8px_18px_-12px_rgba(15,23,42,0.55)] ${accent}`}
+      className={`group/chip relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:text-foreground hover:shadow-[0_8px_18px_-12px_rgba(15,23,42,0.55)] ${accent} ${
+        duplicate ? 'skill-dup' : ''
+      }`}
     >
       <span
         aria-hidden="true"
@@ -67,15 +69,31 @@ function SkillChip({ children, dot, accent = '', ...rest }) {
   );
 }
 
-function SkillStrip({ items, dot, accent }) {
+function SkillStrip({ items, dot, accent, reverse, duration }) {
   return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((skill) => (
-        <SkillChip key={skill} dot={dot} accent={accent}>
-          {skill}
-        </SkillChip>
-      ))}
-    </ul>
+    <div
+      className="skill-strip marquee marquee-mask relative h-7 w-full overflow-hidden"
+      style={{
+        maskImage: 'linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent)',
+      }}
+    >
+      <ul
+        className={`marquee-track absolute inset-y-0 left-0 flex w-max items-center gap-1.5 ${reverse ? 'marquee-reverse' : ''}`}
+        style={{ '--duration': duration }}
+      >
+        {[...items, ...items].map((skill, i) => (
+          <SkillChip
+            key={`${skill}-${i}`}
+            dot={dot}
+            accent={accent}
+            duplicate={i >= items.length}
+            aria-hidden={i >= items.length}
+          >
+            {skill}
+          </SkillChip>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -147,15 +165,15 @@ export function Skills() {
           description="A capability stack built from field engineering, design, commissioning, monitoring and research — not just software names."
         />
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
           {skills.map((group, i) => {
             const visual = skillVisuals[i];
             const Icon = visual.icon;
             const half = Math.ceil(group.items.length / 2);
             const rows = [group.items.slice(0, half), group.items.slice(half)];
             return (
-              <Reveal key={group.title} delay={(i % 3) * 70}>
-                <SpotlightCard className="group relative flex h-full flex-col overflow-hidden p-6">
+              <Reveal key={group.title} delay={(i % 3) * 70} className="min-w-0">
+                <SpotlightCard className="group relative flex h-full min-w-0 flex-col overflow-hidden p-4 sm:p-6">
                   <span className="absolute right-5 top-5 font-mono text-4xl font-semibold text-foreground/[0.06]">
                     0{i + 1}
                   </span>
@@ -164,9 +182,16 @@ export function Skills() {
                   </span>
                   <h3 className="mt-5 pr-10 text-lg font-semibold leading-snug">{group.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{visual.blurb}</p>
-                  <div className="mt-5 flex flex-col gap-1.5">
+                  <div className="mt-5 flex flex-col gap-0.5">
                     {rows.map((row, r) => (
-                      <SkillStrip key={r} items={row} dot={visual.dot} accent={visual.chip} />
+                      <SkillStrip
+                        key={r}
+                        items={row}
+                        dot={visual.dot}
+                        accent={visual.chip}
+                        reverse={r === 1}
+                        duration={`${16 + row.length * 4}s`}
+                      />
                     ))}
                   </div>
                   <div aria-hidden="true" className="mt-auto pt-6">
@@ -179,8 +204,8 @@ export function Skills() {
             );
           })}
 
-          <Reveal delay={140}>
-            <SpotlightCard className="group relative flex h-full flex-col overflow-hidden bg-gradient-to-br from-primary/12 via-card to-card p-6">
+          <Reveal delay={140} className="min-w-0">
+            <SpotlightCard className="group relative flex h-full min-w-0 flex-col overflow-hidden bg-gradient-to-br from-primary/12 via-card to-card p-4 sm:p-6">
               <span className="absolute right-5 top-5 font-mono text-4xl font-semibold text-foreground/[0.06]">
                 06
               </span>

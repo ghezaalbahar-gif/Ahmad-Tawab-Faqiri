@@ -281,6 +281,18 @@
   .page-enter {
     animation: none;
   }
+  .skill-strip {
+    height: auto !important;
+    mask-image: none !important;
+  }
+  .skill-strip .marquee-track {
+    position: static !important;
+    flex-wrap: wrap;
+    width: auto !important;
+  }
+  .skill-strip .skill-dup {
+    display: none;
+  }
 }
 
 @keyframes bar-grow {
