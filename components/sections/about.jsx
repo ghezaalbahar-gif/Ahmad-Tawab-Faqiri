@@ -206,10 +206,10 @@ export function About() {
           </Reveal>
 
           <Reveal>
-            <div className="grid gap-4 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <SpotlightCard
                 tilt={false}
-                className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-success/12 via-card to-card lg:col-span-2 lg:row-span-2"
+                className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-success/12 via-card to-card sm:col-span-2 lg:row-span-2"
               >
                 <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-50" />
                 <div
