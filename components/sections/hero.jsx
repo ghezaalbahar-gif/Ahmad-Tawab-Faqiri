@@ -69,13 +69,14 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={220}>
-            <ul className="flex max-w-xl flex-wrap gap-1.5">
-              {heroTags.map((tag) => (
+            <ul className="grid max-w-xl grid-cols-2 gap-x-4 gap-y-2">
+              {heroTags.map((tag, index) => (
                 <li
                   key={tag}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground md:text-xs"
+                  className={`py-1 text-[13px] font-medium leading-relaxed text-slate-500 transition-colors hover:text-primary dark:text-slate-400 ${
+                    index % 2 === 1 ? 'border-l border-border/70 pl-3' : ''
+                  }`}
                 >
-                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
                   {tag}
                 </li>
               ))}
