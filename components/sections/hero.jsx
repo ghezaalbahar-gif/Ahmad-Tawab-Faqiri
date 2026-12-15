@@ -1,7 +1,7 @@
 import Image from '@/components/ui/image';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { marquee, marquee2, profile, requestHref } from '@/lib/profile';
+import { marquee, marquee2, profile, requestCvHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
 import { Magnetic } from '@/components/motion';
 
@@ -90,7 +90,7 @@ export function Hero() {
           <Reveal delay={320} className="flex flex-wrap items-center gap-3">
             <Magnetic>
               <a
-                href={profile.cvFile ?? requestHref('CV request — Ahmad Tawab Faqiri')}
+                href={profile.cvFile ?? requestCvHref()}
                 {...(profile.cvFile ? { download: true } : {})}
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-6px] shadow-primary/50 transition-transform hover:-translate-y-0.5"
               >

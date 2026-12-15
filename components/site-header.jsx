@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Image from '@/components/ui/image';
-import { nav, profile, requestHref } from '@/lib/profile';
+import { nav, profile, requestCvHref } from '@/lib/profile';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 
@@ -43,7 +43,7 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, [pathname, hash]);
 
-  const cvHref = profile.cvFile ?? requestHref('CV request — Ahmad Tawab Faqiri');
+  const cvHref = profile.cvFile ?? requestCvHref();
 
   return (
     <header
